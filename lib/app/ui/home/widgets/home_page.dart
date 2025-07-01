@@ -1,15 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_mobx/flutter_mobx.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
-import 'package:treinamento_flutter/app/modules/pokemon/domain/models/pokemon.dart';
-import 'package:treinamento_flutter/app/modules/pokemon/ui/view_model/pokemon/pokemon_viewmodel.dart';
-import 'package:treinamento_flutter/app/modules/pokemon/ui/widgets/pokemon_card.dart';
+import 'package:treinamento_flutter/app/domain/entities/pokemon/pokemon.dart';
 import 'package:treinamento_flutter/app/plugins/toastr_service.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/form_fields/text_inputs/styled_text_field_widget.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/layouts/simple_bar_layout.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/menu/app_bar/app_bar_widget.dart';
+import 'package:treinamento_flutter/app/ui/pokemon/view_model/pokemon_viewmodel.dart';
+import 'package:treinamento_flutter/app/ui/pokemon/widgets/pokemon_card.dart';
 
 class HomePage extends StatefulWidget {
 
@@ -89,18 +88,29 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           Expanded(
-            child: Observer(builder: (_){
-              return PagedListView(
-                state: widget.pokemonViewModel.state,
-                fetchNextPage: widget.pokemonViewModel.fetchNextPage,
-                builderDelegate: PagedChildBuilderDelegate(
-                    itemBuilder: (context, Pokemon item, index){
-                      return PokemonCard(
-                          pokemon: item
-                      );
-                    }
-                ),
-              );
+            child: ListenableBuilder(
+              listenable: widget.pokemonViewModel.syncCommand,
+              builder: (context, _){
+                final command = widget.pokemonViewModel.syncCommand;
+                if(command.running){
+                  return const Center(child: CircularProgressIndicator());
+                }
+                return ValueListenableBuilder(
+                  valueListenable: widget.pokemonViewModel.state,
+                  builder: (context, state, _){
+                    return PagedListView(
+                      state: state,
+                      fetchNextPage: widget.pokemonViewModel.fetchNextPage,
+                      builderDelegate: PagedChildBuilderDelegate(
+                          itemBuilder: (context, Pokemon item, index){
+                            return PokemonCard(
+                              pokemon: item
+                            );
+                          }
+                      ),
+                    );
+                  },
+                );
             }),
           )
         ],

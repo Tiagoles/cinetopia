@@ -1,5 +1,7 @@
 import 'package:flutter_modular/flutter_modular.dart';
-import 'package:treinamento_flutter/app/modules/pokemon/pokemon_module.dart';
+import 'package:treinamento_flutter/app/configs/modules/core_module.dart';
+import 'package:treinamento_flutter/app/configs/modules/pokemon_module.dart';
+import 'package:treinamento_flutter/app/ui/home/widgets/home_page.dart';
 
 class HomeModule extends Module {
 
