@@ -21,7 +21,7 @@ class PokemonViewModel implements Disposable{
   PokemonViewModel(this._remoteRepository, this._localRepository){
 
     _localRepository.watch()
-        .onSuccess((stream){
+    .onSuccess((stream){
       stream.listen((data){
         pokemons.value = data;
       });

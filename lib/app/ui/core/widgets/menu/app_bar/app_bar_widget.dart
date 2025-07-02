@@ -16,7 +16,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
           centerTitle: true,
           flexibleSpace: Padding(
             padding: const EdgeInsets.all(8),
-            child: Image.asset('assets/images/horizontal_logo_1.png', height: 64, fit: BoxFit.contain),
+            child: Image.asset('assets/images/pokedex.png', height: 64, fit: BoxFit.contain),
           ),
           leading: IconButton(
             color: context.colors.onPrimaryContainer,

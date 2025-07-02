@@ -79,19 +79,59 @@ InputDecorationTheme _getInputDecorationTheme(ColorScheme scheme){
   return (colors, customColors);
 }
 
+TextTheme _getTextTheme(ColorScheme scheme){
+  return TextTheme(
+    bodySmall: TextStyle(color: scheme.onSurface, fontWeight: FontWeight.normal, fontSize: 12.0),
+    bodyMedium: TextStyle(color: scheme.onSurface, fontWeight: FontWeight.normal, fontSize: 14.0),
+    bodyLarge: TextStyle(color: scheme.onSurface, fontWeight: FontWeight.normal, fontSize: 16.0),
+    titleSmall: TextStyle(color: scheme.primary, fontWeight: FontWeight.bold, fontSize: 14.0),
+    titleMedium: TextStyle(color: scheme.primary, fontWeight: FontWeight.bold, fontSize: 16.0),
+    titleLarge: TextStyle(color: scheme.primary, fontWeight: FontWeight.bold, fontSize: 20.0),
+    headlineSmall: TextStyle(color: scheme.primary, fontWeight: FontWeight.bold, fontSize: 24.0),
+    headlineMedium: TextStyle(color: scheme.primary, fontWeight: FontWeight.bold, fontSize: 28.0),
+    headlineLarge: TextStyle(color: scheme.primary, fontWeight: FontWeight.bold, fontSize: 32.0),
+    labelSmall: TextStyle(color: scheme.onSurface,
+        fontWeight: FontWeight.normal, fontSize: 10.0),
+    labelMedium: TextStyle(color: scheme.onSurface,
+        fontWeight: FontWeight.normal, fontSize: 12.0),
+    labelLarge: TextStyle(color: scheme.onSurface,
+        fontWeight: FontWeight.normal, fontSize: 14.0),
+    displaySmall: TextStyle(color: scheme.onSurface, fontWeight: FontWeight.normal, fontSize: 40.0),
+    displayMedium: TextStyle(color: scheme.onSurface, fontWeight: FontWeight.normal, fontSize: 48.0),
+    displayLarge: TextStyle(color: scheme.onSurface, fontWeight: FontWeight.normal, fontSize: 56.0),
+  );
+}
+
 TextTheme createTextTheme(
-    BuildContext context, String bodyFontString, String displayFontString) {
-  TextTheme baseTextTheme = Theme.of(context).textTheme;
+    BuildContext context, String bodyFontString, String displayFontString, ColorScheme colors) {
+  TextTheme baseTextTheme = _getTextTheme(colors);
   TextTheme bodyTextTheme = GoogleFonts.getTextTheme(bodyFontString, baseTextTheme);
   TextTheme displayTextTheme =
   GoogleFonts.getTextTheme(displayFontString, baseTextTheme);
   TextTheme textTheme = displayTextTheme.copyWith(
-    bodyLarge: bodyTextTheme.bodyLarge,
-    bodyMedium: bodyTextTheme.bodyMedium,
-    bodySmall: bodyTextTheme.bodySmall,
-    labelLarge: bodyTextTheme.labelLarge,
-    labelMedium: bodyTextTheme.labelMedium,
-    labelSmall: bodyTextTheme.labelSmall,
+    bodyLarge: bodyTextTheme.bodyLarge?.copyWith(color: colors.onSurface),
+    bodyMedium: bodyTextTheme.bodyMedium?.copyWith(color: colors.onSurface),
+    bodySmall: bodyTextTheme.bodySmall?.copyWith(color: colors.onSurface),
+    labelLarge: bodyTextTheme.labelLarge?.copyWith(color: colors.onSurface),
+    labelMedium: bodyTextTheme.labelMedium?.copyWith(color: colors.onSurface),
+    labelSmall: bodyTextTheme.labelSmall?.copyWith(color: colors.onSurface),
+    displaySmall: displayTextTheme.displaySmall?.copyWith(color: colors.onSurface),
+    displayMedium: displayTextTheme.displayMedium?.copyWith(color: colors.onSurface),
+    displayLarge: displayTextTheme.displayLarge?.copyWith(color: colors.onSurface),
   );
-  return textTheme;
+  return textTheme.apply(
+    bodyColor: colors.onSurface,
+    displayColor: colors.onSurface,
+  );
+}
+
+RadioThemeData _getRadioTheme(ColorScheme scheme){
+  return RadioThemeData(
+    fillColor: WidgetStateProperty.resolveWith((states) {
+      if (states.contains(WidgetState.selected)) return scheme.primaryContainer;
+      return scheme.outline;
+    }),
+    visualDensity: VisualDensity.compact,
+    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
+  );
 }

@@ -27,16 +27,15 @@ class _AppWidgetState extends State<AppWidget> {
 
   @override
   Widget build(BuildContext context) {
-    TextTheme textTheme = createTextTheme(context, "Poppins", "Poppins");
-    AppTheme theme = AppTheme(textTheme);
+    final theme = AppTheme();
     return ValueListenableBuilder(
       valueListenable: Modular.get<ThemeViewmodel>(),
       builder: (_, value, child){
         return MaterialApp.router(
           title: 'Pokedex',
           themeMode: value,
-          theme: theme.light(),
-          darkTheme: theme.dark(),
+          theme: theme.light(context),
+          darkTheme: theme.dark(context),
           routeInformationParser: Modular.routeInformationParser,
           routerDelegate: Modular.routerDelegate
         );

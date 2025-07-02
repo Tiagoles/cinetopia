@@ -66,7 +66,6 @@ dependencies:
   collection: ^1.19.1 #Coleções de dados
   no_screenshot: ^0.3.1 #Bloqueio de captura de tela
   map_launcher: ^3.5.0 #Abrir mapas em aplicativos de terceiros
-  flutter_local_notifications: ^19.3.0 #Notificações locais
   google_fonts: ^6.2.1 #Fontes do Google
   infinite_scroll_pagination: ^5.1.0 #Paginação infinita
   dart_ng_forms: ^0.2.5 #Formulários reativos para Dart

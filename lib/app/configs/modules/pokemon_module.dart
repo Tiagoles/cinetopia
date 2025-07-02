@@ -5,7 +5,7 @@ import 'package:treinamento_flutter/app/data/repositories/pokemon/pokemon_reposi
 import 'package:treinamento_flutter/app/data/services/core/clients/client_http.dart';
 import 'package:treinamento_flutter/app/data/services/pokemon/pokemon_local_service.dart';
 import 'package:treinamento_flutter/app/data/services/pokemon/pokemon_service.dart';
-import 'package:treinamento_flutter/app/ui/pokemon/view_model/pokemon_viewmodel.dart';
+import 'package:treinamento_flutter/app/ui/pokemon/viewmodel/pokemon_viewmodel.dart';
 
 class PokemonModule extends Module {
 

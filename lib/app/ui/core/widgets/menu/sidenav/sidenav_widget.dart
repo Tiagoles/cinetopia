@@ -26,7 +26,7 @@ class SidenavWidget extends StatelessWidget {
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
                   Image.asset(
-                    'assets/images/logo_icon.png',
+                    'assets/images/brand.png',
                     height: 48,
                   ),
                   IconButton(

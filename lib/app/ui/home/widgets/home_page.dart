@@ -7,7 +7,7 @@ import 'package:treinamento_flutter/app/plugins/toastr_service.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/form_fields/text_inputs/styled_text_field_widget.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/layouts/simple_bar_layout.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/menu/app_bar/app_bar_widget.dart';
-import 'package:treinamento_flutter/app/ui/pokemon/view_model/pokemon_viewmodel.dart';
+import 'package:treinamento_flutter/app/ui/pokemon/viewmodel/pokemon_viewmodel.dart';
 import 'package:treinamento_flutter/app/ui/pokemon/widgets/pokemon_card.dart';
 
 class HomePage extends StatefulWidget {

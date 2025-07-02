@@ -1,15 +1,13 @@
 import "package:flutter/material.dart";
 import "package:google_fonts/google_fonts.dart";
+import "package:treinamento_flutter/app/utils/extensions/context_extensions.dart";
+import "package:treinamento_flutter/app/utils/scale_sizer.dart";
 
 part 'utils.g.dart';
 part 'custom_colors.g.dart';
 part 'custom_theme_extension.g.dart';
 
 class AppTheme {
-
-  final TextTheme textTheme;
-
-  AppTheme(this.textTheme);
 
   static ColorScheme lightScheme() {
     return const ColorScheme(
@@ -62,8 +60,8 @@ class AppTheme {
     );
   }
 
-  ThemeData light() {
-    return theme(lightScheme());
+  ThemeData light(BuildContext context) {
+    return theme(lightScheme(), context);
   }
 
   static ColorScheme lightMediumContrastScheme() {
@@ -117,8 +115,8 @@ class AppTheme {
     );
   }
 
-  ThemeData lightMediumContrast() {
-    return theme(lightMediumContrastScheme());
+  ThemeData lightMediumContrast(BuildContext context) {
+    return theme(lightMediumContrastScheme(), context);
   }
 
   static ColorScheme lightHighContrastScheme() {
@@ -172,8 +170,8 @@ class AppTheme {
     );
   }
 
-  ThemeData lightHighContrast() {
-    return theme(lightHighContrastScheme());
+  ThemeData lightHighContrast(BuildContext context) {
+    return theme(lightHighContrastScheme(), context);
   }
 
   static ColorScheme darkScheme() {
@@ -227,8 +225,8 @@ class AppTheme {
     );
   }
 
-  ThemeData dark() {
-    return theme(darkScheme());
+  ThemeData dark(BuildContext context) {
+    return theme(darkScheme(), context);
   }
 
   static ColorScheme darkMediumContrastScheme() {
@@ -282,8 +280,8 @@ class AppTheme {
     );
   }
 
-  ThemeData darkMediumContrast() {
-    return theme(darkMediumContrastScheme());
+  ThemeData darkMediumContrast(BuildContext context) {
+    return theme(darkMediumContrastScheme(), context);
   }
 
   static ColorScheme darkHighContrastScheme() {
@@ -337,28 +335,29 @@ class AppTheme {
     );
   }
 
-  ThemeData darkHighContrast() {
-    return theme(darkHighContrastScheme());
+  ThemeData darkHighContrast(BuildContext context) {
+    return theme(darkHighContrastScheme(), context);
   }
 
-  ThemeData theme(ColorScheme colorScheme) =>
+  ThemeData theme(ColorScheme colorScheme, BuildContext context) =>
       ThemeData(
         useMaterial3: true,
         brightness: colorScheme.brightness,
-        textTheme: textTheme,
         colorScheme: colorScheme,
+        textTheme: createTextTheme(context, "Poppins", "Poppins", colorScheme).apply(fontSizeFactor: ScaleSize.textScaleFactor(context)),
+        radioTheme: _getRadioTheme(colorScheme),
         elevatedButtonTheme: _getElevatedButtonTheme(colorScheme),
         inputDecorationTheme: _getInputDecorationTheme(colorScheme),
         scaffoldBackgroundColor: colorScheme.surface,
         extensions: <ThemeExtension<CustomThemeExtension>>[
           CustomThemeExtension(
-            success: success,
-            info: info,
-            pink: pink,
-            purple: purple,
-            coldLight: coldLight,
-            fire: fire,
-            neutralDark: neutralDark
+              success: success,
+              info: info,
+              pink: pink,
+              purple: purple,
+              coldLight: coldLight,
+              fire: fire,
+              neutralDark: neutralDark
           ),
         ],
         canvasColor: colorScheme.surface,
