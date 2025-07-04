@@ -1,10 +1,13 @@
+import 'dart:async';
+
+import 'package:dart_ng_forms/dart_ng_forms.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:infinite_scroll_pagination/infinite_scroll_pagination.dart';
 import 'package:treinamento_flutter/app/domain/entities/pokemon/pokemon.dart';
 import 'package:treinamento_flutter/app/plugins/toastr_service.dart';
-import 'package:treinamento_flutter/app/ui/core/widgets/form_fields/text_inputs/styled_text_field_widget.dart';
+import 'package:treinamento_flutter/app/ui/core/widgets/form_fields/form_fields.d.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/layouts/simple_bar_layout.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/menu/app_bar/app_bar_widget.dart';
 import 'package:treinamento_flutter/app/ui/pokemon/viewmodel/pokemon_viewmodel.dart';
@@ -27,9 +30,18 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
 
+  final searchControl = FormControl.text(initialValue: null);
+  Timer? _debounceTimer;
+
   @override
   void initState() {
     super.initState();
+    searchControl.valueNotifier.addListener(() {
+      _debounceTimer?.cancel();
+      _debounceTimer = Timer(const Duration(milliseconds: 300), () {
+        widget.pokemonViewModel.filter(searchControl.value);
+      });
+    });
     WidgetsBinding.instance.addPostFrameCallback((_) {
       _handlerError(Modular.args.queryParams);
     });
@@ -75,11 +87,8 @@ class _HomePageState extends State<HomePage> {
                     'Procure por Pokémons por nome ou usando o número da Pokédex',
                     style: textTheme.labelMedium,
                   ),
-                  StyledTextFieldWidget(
-                    onSubmitted: (value){
-                    },
-                    textInputAction: TextInputAction.search,
-                    controller: widget.pokemonViewModel.filterController,
+                  StyledFormField(
+                    control: searchControl,
                     prefixIcon: TablerIcons.search,
                     hintText: 'Nome ou número',
                     type: TextInputType.webSearch,
@@ -88,30 +97,26 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
           Expanded(
-            child: ListenableBuilder(
-              listenable: widget.pokemonViewModel.syncCommand,
-              builder: (context, _){
-                final command = widget.pokemonViewModel.syncCommand;
-                if(command.running){
-                  return const Center(child: CircularProgressIndicator());
-                }
-                return ValueListenableBuilder(
-                  valueListenable: widget.pokemonViewModel.state,
-                  builder: (context, state, _){
-                    return PagedListView(
-                      state: state,
-                      fetchNextPage: widget.pokemonViewModel.fetchNextPage,
-                      builderDelegate: PagedChildBuilderDelegate(
-                          itemBuilder: (context, Pokemon item, index){
-                            return PokemonCard(
-                              pokemon: item
-                            );
-                          }
-                      ),
-                    );
+            child: ValueListenableBuilder(
+              valueListenable: widget.pokemonViewModel.state,
+              builder: (context, state, _){
+                return PagedListView.separated(
+                  state: state,
+                  fetchNextPage: widget.pokemonViewModel.fetchNextPageCommand.execute,
+                  padding: EdgeInsets.all(8),
+                  separatorBuilder: (_, index){
+                    return const SizedBox(height: 8);
                   },
+                  builderDelegate: PagedChildBuilderDelegate(
+                      itemBuilder: (context, Pokemon item, index){
+                        return PokemonCard(
+                            pokemon: item
+                        );
+                      }
+                  ),
                 );
-            }),
+              },
+            ),
           )
         ],
       ),

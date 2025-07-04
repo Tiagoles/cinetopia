@@ -18,7 +18,7 @@ class ThemeSwitchWidget extends StatelessWidget {
         spacing: 20,
         children: [
           Icon(TablerIcons.palette, color: colors.tertiaryContainer),
-          Text('Tema: ', style: textTheme.bodyLarge!.apply(color: colors.onPrimaryContainer)),
+          Text('Tema: ', style: textTheme.bodyLarge!.apply(color: colors.primaryFixed)),
           ChangeThemeButton(viewmodel: Modular.get())
         ],
       ),

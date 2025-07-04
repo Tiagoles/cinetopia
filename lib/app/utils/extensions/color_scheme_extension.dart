@@ -16,4 +16,9 @@ extension ColorSchemeExtension on ColorScheme {
     end: Alignment.bottomRight,
     colors: [tertiaryContainer, tertiaryContainer.withValues(alpha: 0.8)],
   );
+  LinearGradient get gradientRed => LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    colors: [errorContainer, error],
+  );
 }

@@ -34,7 +34,8 @@ final _entities = <obx_int.ModelEntity>[
             id: const obx_int.IdUid(2, 1461291932706803832),
             name: 'number',
             type: 6,
-            flags: 0),
+            flags: 32808,
+            indexId: const obx_int.IdUid(1, 3926772508921404678)),
         obx_int.ModelProperty(
             id: const obx_int.IdUid(3, 5308899080590174315),
             name: 'name',
@@ -116,7 +117,7 @@ obx_int.ModelDefinition getObjectBoxModel() {
   final model = obx_int.ModelInfo(
       entities: _entities,
       lastEntityId: const obx_int.IdUid(1, 91826891056938692),
-      lastIndexId: const obx_int.IdUid(0, 0),
+      lastIndexId: const obx_int.IdUid(1, 3926772508921404678),
       lastRelationId: const obx_int.IdUid(0, 0),
       lastSequenceId: const obx_int.IdUid(0, 0),
       retiredEntityUids: const [],

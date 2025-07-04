@@ -17,7 +17,9 @@
         {
           "id": "2:1461291932706803832",
           "name": "number",
-          "type": 6
+          "type": 6,
+          "flags": 32808,
+          "indexId": "1:3926772508921404678"
         },
         {
           "id": "3:5308899080590174315",
@@ -64,7 +66,7 @@
     }
   ],
   "lastEntityId": "1:91826891056938692",
-  "lastIndexId": "0:0",
+  "lastIndexId": "1:3926772508921404678",
   "lastRelationId": "0:0",
   "lastSequenceId": "0:0",
   "modelVersion": 5,

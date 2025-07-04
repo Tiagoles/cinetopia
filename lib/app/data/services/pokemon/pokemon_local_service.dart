@@ -12,7 +12,7 @@ class PokemonLocalService{
   PokemonLocalService(this._databaseService);
 
   AsyncResult<List<PokemonLocalModel>> getAll(PokemonLocalFilterModel? filter) async {
-    return filterQuery(filter).map((query) => query.build().findAsync());
+    return filterQuery(filter).map((query) => query.order(PokemonLocalModel_.number).build().findAsync());
   }
 
   AsyncResult<QueryBuilder<PokemonLocalModel>> filterQuery(PokemonLocalFilterModel? filter) async {

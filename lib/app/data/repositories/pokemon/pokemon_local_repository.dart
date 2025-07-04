@@ -1,4 +1,5 @@
 import 'package:result_dart/result_dart.dart';
+import 'package:treinamento_flutter/app/data/models/objectbox/objectbox.g.dart';
 import 'package:treinamento_flutter/app/data/models/pokemon/database_models/pokemon_local_filter_model.dart';
 import 'package:treinamento_flutter/app/data/models/pokemon/database_models/pokemon_local_model.dart';
 import 'package:treinamento_flutter/app/data/services/pokemon/pokemon_local_service.dart';
@@ -18,7 +19,7 @@ class PokemonLocalRepository{
 
   AsyncResult<Stream<List<Pokemon>>> watch([PokemonLocalFilterModel? filter]) async {
     return _service.filterQuery(filter)
-        .map((q) => q.watch(triggerImmediately: true)
+        .map((q) => q.order(PokemonLocalModel_.number).watch(triggerImmediately: true)
         .map((q) => q.find())
         .map((list) => list
         .map((e) => Pokemon.fromPokemonLocalModel(e)).toList()));

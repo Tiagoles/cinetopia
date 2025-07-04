@@ -68,7 +68,7 @@ class _SidenavItemWidget extends State<SidenavItemWidget> with SingleTickerProvi
                 leading: Icon(widget.icon, color: colors.tertiaryContainer),
                 title: Text(
                   widget.title,
-                  style: appTheme.textTheme.bodyLarge!.apply(color: colors.onPrimaryContainer),
+                  style: appTheme.textTheme.bodyLarge!.apply(color: colors.primaryFixed),
                 ),
                 onTap: !isAble ? null : () {
                   _controller.forward().whenCompleteOrCancel(() {

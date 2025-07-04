@@ -10,7 +10,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
   Widget build(BuildContext context) {
     return Container(
       decoration: BoxDecoration(
-          gradient: context.colors.gradientPrimaryLight
+          gradient: context.colors.gradientRed
       ),
       child: AppBar(
           centerTitle: true,
@@ -19,7 +19,7 @@ class AppBarWidget extends StatelessWidget implements PreferredSizeWidget {
             child: Image.asset('assets/images/pokedex.png', height: 64, fit: BoxFit.contain),
           ),
           leading: IconButton(
-            color: context.colors.onPrimaryContainer,
+            color: context.colors.onErrorContainer,
             icon: const Icon(TablerIcons.menu_2),
             onPressed: () {
               Scaffold.of(context).openDrawer();

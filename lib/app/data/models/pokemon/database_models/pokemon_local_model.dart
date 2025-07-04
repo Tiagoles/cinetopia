@@ -7,6 +7,7 @@ import 'package:treinamento_flutter/app/domain/entities/pokemon/pokemon.dart';
 class PokemonLocalModel {
   @Id()
   int id;
+  @Unique(onConflict: ConflictStrategy.replace)
   final int number;
   final String name;
   final String type;

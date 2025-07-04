@@ -31,6 +31,12 @@ android {
         versionName = flutter.versionName
     }
 
+    configurations {
+        debugImplementation {
+            exclude(group = "io.objectbox", module = "objectbox-android")
+        }
+    }
+
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.
@@ -45,5 +51,6 @@ flutter {
 }
 
 dependencies{
-    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.0.3")
+    debugImplementation("io.objectbox:objectbox-android-objectbrowser:4.3.0")
+    coreLibraryDesugaring("com.android.tools:desugar_jdk_libs:2.1.4")
 }

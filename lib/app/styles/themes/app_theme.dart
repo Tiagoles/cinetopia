@@ -1,6 +1,5 @@
 import "package:flutter/material.dart";
 import "package:google_fonts/google_fonts.dart";
-import "package:treinamento_flutter/app/utils/extensions/context_extensions.dart";
 import "package:treinamento_flutter/app/utils/scale_sizer.dart";
 
 part 'utils.g.dart';

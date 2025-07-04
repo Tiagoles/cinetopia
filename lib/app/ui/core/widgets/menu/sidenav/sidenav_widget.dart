@@ -30,7 +30,7 @@ class SidenavWidget extends StatelessWidget {
                     height: 48,
                   ),
                   IconButton(
-                    icon: Icon(TablerIcons.x, color: context.colors.onPrimaryContainer),
+                    icon: Icon(TablerIcons.x, color: context.colors.primaryFixed),
                     onPressed: () {
                       Navigator.of(context).pop();
                     },
