@@ -40,12 +40,13 @@ class PokemonViewModel implements Disposable{
 
     fetchNextPageCommand = Command0(fetchNextPage);
 
+    if(pokemons.value.isEmpty) fetchNextPageCommand.execute();
+
   }
 
   void filter([String? filter]) {
     final query = filter?.trim().toLowerCase();
     if (query == null || query.isEmpty) {
-      // Mostrar todos
       filteredPokemons.value = List<Pokemon>.from(pokemons.value);
     } else {
       filteredPokemons.value = pokemons.value
@@ -53,10 +54,8 @@ class PokemonViewModel implements Disposable{
           .toList();
     }
 
-    // Resetar paginação
     state.value = PagingState<int, Pokemon>();
 
-    // Sempre carrega a primeira página
     loadState();
   }
 

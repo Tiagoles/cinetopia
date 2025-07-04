@@ -17,6 +17,7 @@ class BrandLoader extends StatelessWidget {
       'assets/images/brand_animate.gif',
       width: width,
       height: height,
+      fit: BoxFit.contain,
     );
   }
 }

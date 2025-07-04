@@ -8,16 +8,19 @@ class LoadPage extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final colors = Theme.of(context).colorScheme;
+    final colors = context.colors;
     return Scaffold(
-      backgroundColor: colors.primaryContainer,
+      backgroundColor: colors.errorContainer,
       body: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            BrandLoader(
-                width: context.screenWidth*0.4,
-                height: context.screenWidth*0.4
+            SizedBox(
+              width: double.infinity,
+              child: BrandLoader(
+                  width: double.infinity,
+                  height: context.screenWidth*0.9
+              ),
             ),
             if(description != null)
               Padding(

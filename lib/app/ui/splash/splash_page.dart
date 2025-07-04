@@ -34,9 +34,7 @@ class _SplashPageState extends State<SplashPage> {
     return ListenableBuilder(
         listenable: widget.viewModel.loadCommand,
         builder: (context, _){
-          return const LoadPage(
-            description: 'Sincronizando dados, aguarde...',
-          );
+          return const LoadPage();
         }
     );
   }

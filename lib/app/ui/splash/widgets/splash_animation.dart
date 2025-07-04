@@ -54,23 +54,22 @@ class _SplashAnimationState extends State<SplashAnimation> {
 
     return Scaffold(
       body: AnimatedContainer(
+        width: double.infinity,
         duration: const Duration(milliseconds: 300),
         color: frame.color,
-        child: Center(
-          child: AnimatedSwitcher(
-            duration: const Duration(milliseconds: 300),
-            transitionBuilder: (child, animation) {
-              return FadeTransition(
-                opacity: animation,
-                child: ScaleTransition(scale: animation, child: child),
-              );
-            },
-            child: Image.asset(
-              frame.image,
-              key: ValueKey(frame.image),
-              width: 200,
-              height: 200,
-            ),
+        child: AnimatedSwitcher(
+          duration: const Duration(milliseconds: 300),
+          transitionBuilder: (child, animation) {
+            return FadeTransition(
+              opacity: animation,
+              child: ScaleTransition(scale: animation, child: child),
+            );
+          },
+          child: Image.asset(
+            frame.image,
+            key: ValueKey(frame.image),
+            width: double.infinity,
+            height: 200,
           ),
         ),
       ),
