@@ -14,68 +14,92 @@ import 'package:objectbox/internal.dart'
 import 'package:objectbox/objectbox.dart' as obx;
 import 'package:objectbox_flutter_libs/objectbox_flutter_libs.dart';
 
-import '../../../../app/data/models/pokemon/database_models/pokemon_local_model.dart';
+import '../../../../app/data/models/core/db_general.dart';
+import '../../../../app/data/models/movie/database/db_movie.dart';
+import '../../../../app/data/models/movie/database/db_poster_movie.dart';
 
 export 'package:objectbox/objectbox.dart'; // so that callers only have to import this file
 
 final _entities = <obx_int.ModelEntity>[
   obx_int.ModelEntity(
-      id: const obx_int.IdUid(1, 91826891056938692),
-      name: 'PokemonLocalModel',
-      lastPropertyId: const obx_int.IdUid(10, 6008112933087079981),
+      id: const obx_int.IdUid(2, 6969181447330812071),
+      name: 'DbGeneral',
+      lastPropertyId: const obx_int.IdUid(1, 3888797291481063947),
       flags: 0,
       properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(1, 6737414657897627357),
+            id: const obx_int.IdUid(1, 3888797291481063947),
+            name: 'id',
+            type: 6,
+            flags: 1)
+      ],
+      relations: <obx_int.ModelRelation>[],
+      backlinks: <obx_int.ModelBacklink>[]),
+  obx_int.ModelEntity(
+      id: const obx_int.IdUid(8, 8392190820399577456),
+      name: 'DbMovie',
+      lastPropertyId: const obx_int.IdUid(8, 7480784753254068806),
+      flags: 0,
+      properties: <obx_int.ModelProperty>[
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(1, 8670829007489148111),
             name: 'id',
             type: 6,
             flags: 1),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(2, 1461291932706803832),
-            name: 'number',
-            type: 6,
-            flags: 32808,
-            indexId: const obx_int.IdUid(1, 3926772508921404678)),
-        obx_int.ModelProperty(
-            id: const obx_int.IdUid(3, 5308899080590174315),
-            name: 'name',
+            id: const obx_int.IdUid(2, 3936954667922456733),
+            name: 'title',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(4, 589879022632992074),
+            id: const obx_int.IdUid(3, 821263905204207768),
+            name: 'year',
+            type: 9,
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(5, 5494930453728538647),
+            name: 'imdbID',
+            type: 9,
+            flags: 34848,
+            indexId: const obx_int.IdUid(7, 7149848962131152608)),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(6, 7408320684275502265),
             name: 'type',
             type: 9,
             flags: 0),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(5, 4608138201912195164),
-            name: 'types',
-            type: 9,
-            flags: 0),
+            id: const obx_int.IdUid(8, 7480784753254068806),
+            name: 'posterMovieId',
+            type: 11,
+            flags: 520,
+            indexId: const obx_int.IdUid(10, 4994353216409550446),
+            relationTarget: 'DbPosterMovie')
+      ],
+      relations: <obx_int.ModelRelation>[],
+      backlinks: <obx_int.ModelBacklink>[]),
+  obx_int.ModelEntity(
+      id: const obx_int.IdUid(9, 8125926784134082546),
+      name: 'DbPosterMovie',
+      lastPropertyId: const obx_int.IdUid(4, 4829902882388143367),
+      flags: 0,
+      properties: <obx_int.ModelProperty>[
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(6, 4776551347453119202),
-            name: 'photo',
-            type: 9,
-            flags: 0),
-        obx_int.ModelProperty(
-            id: const obx_int.IdUid(7, 8626705000023865949),
-            name: 'species',
-            type: 9,
-            flags: 0),
-        obx_int.ModelProperty(
-            id: const obx_int.IdUid(8, 7004412874421289192),
-            name: 'height',
+            id: const obx_int.IdUid(1, 1383451895037705167),
+            name: 'id',
             type: 6,
-            flags: 0),
+            flags: 1),
         obx_int.ModelProperty(
-            id: const obx_int.IdUid(9, 190189879260393208),
-            name: 'weight',
-            type: 6,
-            flags: 0),
-        obx_int.ModelProperty(
-            id: const obx_int.IdUid(10, 6008112933087079981),
-            name: 'abilities',
+            id: const obx_int.IdUid(2, 6125644958121571421),
+            name: 'poster',
             type: 9,
-            flags: 0)
+            flags: 0),
+        obx_int.ModelProperty(
+            id: const obx_int.IdUid(3, 9094339804036962950),
+            name: 'dbMovieId',
+            type: 11,
+            flags: 33320,
+            indexId: const obx_int.IdUid(8, 3035055726197526835),
+            relationTarget: 'DbMovie')
       ],
       relations: <obx_int.ModelRelation>[],
       backlinks: <obx_int.ModelBacklink>[])
@@ -116,46 +140,104 @@ Future<obx.Store> openStore(
 obx_int.ModelDefinition getObjectBoxModel() {
   final model = obx_int.ModelInfo(
       entities: _entities,
-      lastEntityId: const obx_int.IdUid(1, 91826891056938692),
-      lastIndexId: const obx_int.IdUid(1, 3926772508921404678),
+      lastEntityId: const obx_int.IdUid(9, 8125926784134082546),
+      lastIndexId: const obx_int.IdUid(10, 4994353216409550446),
       lastRelationId: const obx_int.IdUid(0, 0),
       lastSequenceId: const obx_int.IdUid(0, 0),
-      retiredEntityUids: const [],
-      retiredIndexUids: const [],
-      retiredPropertyUids: const [],
+      retiredEntityUids: const [
+        91826891056938692,
+        2966244332989137236,
+        4014600971783153436,
+        493333867720205821,
+        1692369417044576388,
+        5592854206606856512
+      ],
+      retiredIndexUids: const [8046754669950326294, 6625450423755677702],
+      retiredPropertyUids: const [
+        6737414657897627357,
+        1461291932706803832,
+        5308899080590174315,
+        589879022632992074,
+        4608138201912195164,
+        4776551347453119202,
+        8626705000023865949,
+        7004412874421289192,
+        190189879260393208,
+        6008112933087079981,
+        9101049066621798401,
+        2019965051709309235,
+        2743031530301937338,
+        1453569528386774628,
+        508718589989569593,
+        7885268000234485646,
+        7071695497726472396,
+        583355311159552722,
+        3069688149896645138,
+        3990055099324032117,
+        8101529844677225454,
+        7908817223301600917,
+        2587489555514237065,
+        2710129995530470868,
+        2780152492769014173,
+        260006789070410015,
+        3786473242174132157,
+        8413102852780030511,
+        3928837789841553582,
+        648384575495782407,
+        7247116445535493125,
+        7589848016459968098,
+        2545475895839057769,
+        1290825054547823849,
+        2675721677186062056,
+        8583553162899494174,
+        715972162346509495,
+        2029582217553397957,
+        5162235032554521873,
+        2431028731785543671,
+        3545491067521566808,
+        1050191661236101409,
+        5048310197320427446,
+        7290598995717702874,
+        1580782621147860302,
+        4021136488810836819,
+        6675704291658918899,
+        1988082673893969169,
+        5269727742393347614,
+        6953057571610265544,
+        6494356267453352077,
+        5223090928642155592,
+        7225697173031969556,
+        5794871311143739249,
+        633583317283327777,
+        7620359815487205573,
+        4450554746724525661,
+        365762890279852295,
+        8492013148120153659,
+        6041807609266511519,
+        7985835541235217048,
+        5436498504020141644,
+        5017487259425672635,
+        7522588156959377317,
+        4829902882388143367,
+        2329390460218098034
+      ],
       retiredRelationUids: const [],
       modelVersion: 5,
       modelVersionParserMinimum: 5,
       version: 1);
 
   final bindings = <Type, obx_int.EntityDefinition>{
-    PokemonLocalModel: obx_int.EntityDefinition<PokemonLocalModel>(
+    DbGeneral: obx_int.EntityDefinition<DbGeneral>(
         model: _entities[0],
-        toOneRelations: (PokemonLocalModel object) => [],
-        toManyRelations: (PokemonLocalModel object) => {},
-        getId: (PokemonLocalModel object) => object.id,
-        setId: (PokemonLocalModel object, int id) {
+        toOneRelations: (DbGeneral object) => [],
+        toManyRelations: (DbGeneral object) => {},
+        getId: (DbGeneral object) => object.id,
+        setId: (DbGeneral object, int id) {
           object.id = id;
         },
-        objectToFB: (PokemonLocalModel object, fb.Builder fbb) {
-          final nameOffset = fbb.writeString(object.name);
-          final typeOffset = fbb.writeString(object.type);
-          final typesOffset = fbb.writeString(object.types);
-          final photoOffset =
-              object.photo == null ? null : fbb.writeString(object.photo!);
-          final speciesOffset = fbb.writeString(object.species);
-          final abilitiesOffset = fbb.writeString(object.abilities);
-          fbb.startTable(11);
+        objectToFB: (DbGeneral object, fb.Builder fbb) {
+          fbb.startTable(2);
           fbb.addInt64(0, object.id);
-          fbb.addInt64(1, object.number);
-          fbb.addOffset(2, nameOffset);
-          fbb.addOffset(3, typeOffset);
-          fbb.addOffset(4, typesOffset);
-          fbb.addOffset(5, photoOffset);
-          fbb.addOffset(6, speciesOffset);
-          fbb.addInt64(7, object.height);
-          fbb.addInt64(8, object.weight);
-          fbb.addOffset(9, abilitiesOffset);
           fbb.finish(fbb.endTable());
           return object.id;
         },
@@ -164,36 +246,87 @@ obx_int.ModelDefinition getObjectBoxModel() {
           final rootOffset = buffer.derefObject(0);
           final idParam =
               const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
-          final numberParam =
-              const fb.Int64Reader().vTableGet(buffer, rootOffset, 6, 0);
-          final nameParam = const fb.StringReader(asciiOptimization: true)
-              .vTableGet(buffer, rootOffset, 8, '');
-          final typeParam = const fb.StringReader(asciiOptimization: true)
-              .vTableGet(buffer, rootOffset, 10, '');
-          final typesParam = const fb.StringReader(asciiOptimization: true)
-              .vTableGet(buffer, rootOffset, 12, '');
-          final photoParam = const fb.StringReader(asciiOptimization: true)
-              .vTableGetNullable(buffer, rootOffset, 14);
-          final speciesParam = const fb.StringReader(asciiOptimization: true)
-              .vTableGet(buffer, rootOffset, 16, '');
-          final heightParam =
-              const fb.Int64Reader().vTableGet(buffer, rootOffset, 18, 0);
-          final weightParam =
-              const fb.Int64Reader().vTableGet(buffer, rootOffset, 20, 0);
-          final abilitiesParam = const fb.StringReader(asciiOptimization: true)
-              .vTableGet(buffer, rootOffset, 22, '');
-          final object = PokemonLocalModel(
-              id: idParam,
-              number: numberParam,
-              name: nameParam,
-              type: typeParam,
-              types: typesParam,
-              photo: photoParam,
-              species: speciesParam,
-              height: heightParam,
-              weight: weightParam,
-              abilities: abilitiesParam);
+          final object = DbGeneral(id: idParam);
 
+          return object;
+        }),
+    DbMovie: obx_int.EntityDefinition<DbMovie>(
+        model: _entities[1],
+        toOneRelations: (DbMovie object) => [object.posterMovie],
+        toManyRelations: (DbMovie object) => {},
+        getId: (DbMovie object) => object.id,
+        setId: (DbMovie object, int id) {
+          object.id = id;
+        },
+        objectToFB: (DbMovie object, fb.Builder fbb) {
+          final titleOffset =
+              object.title == null ? null : fbb.writeString(object.title!);
+          final yearOffset =
+              object.year == null ? null : fbb.writeString(object.year!);
+          final imdbIDOffset = fbb.writeString(object.imdbID);
+          final typeOffset =
+              object.type == null ? null : fbb.writeString(object.type!);
+          fbb.startTable(9);
+          fbb.addInt64(0, object.id);
+          fbb.addOffset(1, titleOffset);
+          fbb.addOffset(2, yearOffset);
+          fbb.addOffset(4, imdbIDOffset);
+          fbb.addOffset(5, typeOffset);
+          fbb.addInt64(7, object.posterMovie.targetId);
+          fbb.finish(fbb.endTable());
+          return object.id;
+        },
+        objectFromFB: (obx.Store store, ByteData fbData) {
+          final buffer = fb.BufferContext(fbData);
+          final rootOffset = buffer.derefObject(0);
+          final idParam =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
+          final titleParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGetNullable(buffer, rootOffset, 6);
+          final yearParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGetNullable(buffer, rootOffset, 8);
+          final imdbIDParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGet(buffer, rootOffset, 12, '');
+          final typeParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGetNullable(buffer, rootOffset, 14);
+          final object = DbMovie(
+              id: idParam,
+              title: titleParam,
+              year: yearParam,
+              imdbID: imdbIDParam,
+              type: typeParam);
+          object.posterMovie.targetId =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 18, 0);
+          object.posterMovie.attach(store);
+          return object;
+        }),
+    DbPosterMovie: obx_int.EntityDefinition<DbPosterMovie>(
+        model: _entities[2],
+        toOneRelations: (DbPosterMovie object) => [object.dbMovie],
+        toManyRelations: (DbPosterMovie object) => {},
+        getId: (DbPosterMovie object) => object.id,
+        setId: (DbPosterMovie object, int id) {
+          object.id = id;
+        },
+        objectToFB: (DbPosterMovie object, fb.Builder fbb) {
+          final posterOffset = fbb.writeString(object.poster);
+          fbb.startTable(5);
+          fbb.addInt64(0, object.id);
+          fbb.addOffset(1, posterOffset);
+          fbb.addInt64(2, object.dbMovie.targetId);
+          fbb.finish(fbb.endTable());
+          return object.id;
+        },
+        objectFromFB: (obx.Store store, ByteData fbData) {
+          final buffer = fb.BufferContext(fbData);
+          final rootOffset = buffer.derefObject(0);
+          final posterParam = const fb.StringReader(asciiOptimization: true)
+              .vTableGet(buffer, rootOffset, 6, '');
+          final object = DbPosterMovie(posterParam)
+            ..id = const fb.Int64Reader().vTableGet(buffer, rootOffset, 4, 0);
+          object.dbMovie.targetId =
+              const fb.Int64Reader().vTableGet(buffer, rootOffset, 8, 0);
+          object.dbMovie.attach(store);
           return object;
         })
   };
@@ -201,45 +334,51 @@ obx_int.ModelDefinition getObjectBoxModel() {
   return obx_int.ModelDefinition(model, bindings);
 }
 
-/// [PokemonLocalModel] entity fields to define ObjectBox queries.
-class PokemonLocalModel_ {
-  /// See [PokemonLocalModel.id].
+/// [DbGeneral] entity fields to define ObjectBox queries.
+class DbGeneral_ {
+  /// See [DbGeneral.id].
   static final id =
-      obx.QueryIntegerProperty<PokemonLocalModel>(_entities[0].properties[0]);
+      obx.QueryIntegerProperty<DbGeneral>(_entities[0].properties[0]);
+}
 
-  /// See [PokemonLocalModel.number].
-  static final number =
-      obx.QueryIntegerProperty<PokemonLocalModel>(_entities[0].properties[1]);
+/// [DbMovie] entity fields to define ObjectBox queries.
+class DbMovie_ {
+  /// See [DbMovie.id].
+  static final id =
+      obx.QueryIntegerProperty<DbMovie>(_entities[1].properties[0]);
 
-  /// See [PokemonLocalModel.name].
-  static final name =
-      obx.QueryStringProperty<PokemonLocalModel>(_entities[0].properties[2]);
+  /// See [DbMovie.title].
+  static final title =
+      obx.QueryStringProperty<DbMovie>(_entities[1].properties[1]);
 
-  /// See [PokemonLocalModel.type].
+  /// See [DbMovie.year].
+  static final year =
+      obx.QueryStringProperty<DbMovie>(_entities[1].properties[2]);
+
+  /// See [DbMovie.imdbID].
+  static final imdbID =
+      obx.QueryStringProperty<DbMovie>(_entities[1].properties[3]);
+
+  /// See [DbMovie.type].
   static final type =
-      obx.QueryStringProperty<PokemonLocalModel>(_entities[0].properties[3]);
+      obx.QueryStringProperty<DbMovie>(_entities[1].properties[4]);
 
-  /// See [PokemonLocalModel.types].
-  static final types =
-      obx.QueryStringProperty<PokemonLocalModel>(_entities[0].properties[4]);
+  /// See [DbMovie.posterMovie].
+  static final posterMovie = obx.QueryRelationToOne<DbMovie, DbPosterMovie>(
+      _entities[1].properties[5]);
+}
 
-  /// See [PokemonLocalModel.photo].
-  static final photo =
-      obx.QueryStringProperty<PokemonLocalModel>(_entities[0].properties[5]);
+/// [DbPosterMovie] entity fields to define ObjectBox queries.
+class DbPosterMovie_ {
+  /// See [DbPosterMovie.id].
+  static final id =
+      obx.QueryIntegerProperty<DbPosterMovie>(_entities[2].properties[0]);
 
-  /// See [PokemonLocalModel.species].
-  static final species =
-      obx.QueryStringProperty<PokemonLocalModel>(_entities[0].properties[6]);
+  /// See [DbPosterMovie.poster].
+  static final poster =
+      obx.QueryStringProperty<DbPosterMovie>(_entities[2].properties[1]);
 
-  /// See [PokemonLocalModel.height].
-  static final height =
-      obx.QueryIntegerProperty<PokemonLocalModel>(_entities[0].properties[7]);
-
-  /// See [PokemonLocalModel.weight].
-  static final weight =
-      obx.QueryIntegerProperty<PokemonLocalModel>(_entities[0].properties[8]);
-
-  /// See [PokemonLocalModel.abilities].
-  static final abilities =
-      obx.QueryStringProperty<PokemonLocalModel>(_entities[0].properties[9]);
+  /// See [DbPosterMovie.dbMovie].
+  static final dbMovie = obx.QueryRelationToOne<DbPosterMovie, DbMovie>(
+      _entities[2].properties[2]);
 }

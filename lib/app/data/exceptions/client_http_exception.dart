@@ -1,7 +1,8 @@
 import 'dart:io';
 
 import 'package:dio/dio.dart';
-import 'package:treinamento_flutter/app/domain/exceptions/app_exception.dart';
+
+import '../../domain/exceptions/app_exception.dart';
 
 class ClientHttpException extends AppException {
 

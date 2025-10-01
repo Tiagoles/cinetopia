@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:treinamento_flutter/app/utils/extensions/context_extensions.dart';
+
 import 'widgets/loaders/brand_loader.dart';
 
 class LoadPage extends StatelessWidget {

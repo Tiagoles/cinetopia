@@ -6,4 +6,8 @@ part 'env.g.dart';
 abstract class Env {
   @EnviedField(varName: 'API_URL')
   static const String apiUrl = _Env.apiUrl;
+  @EnviedField(varName: 'API_KEY')
+  static const String apiKey = _Env.apiKey;
+  @EnviedField(varName: 'S')
+  static const String s = _Env.s;
 }

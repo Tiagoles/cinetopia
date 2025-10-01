@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/buttons/bootstrap_button/bootstrap_button.d.dart';
 import 'package:treinamento_flutter/app/utils/extensions/context_extensions.dart';
+
 import '../shapes/shapes.d.dart';
 
 class ToastrAlertWidget extends StatelessWidget {

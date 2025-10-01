@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'dart:io';
+
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:treinamento_flutter/app/data/exceptions/core_exceptions.dart';

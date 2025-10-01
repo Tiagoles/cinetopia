@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_modular/flutter_modular.dart';
-import 'package:treinamento_flutter/app/ui/core/load_page.dart';
 import 'package:treinamento_flutter/app/ui/splash/viewmodels/splash_viewmodel.dart';
+
+import '../core/load_page.dart';
 
 class SplashPage extends StatefulWidget {
   final SplashViewModel viewModel;

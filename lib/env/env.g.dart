@@ -10,5 +10,9 @@ part of 'env.dart';
 // ignore_for_file: type=lint
 // generated_from: .env
 final class _Env {
-  static const String apiUrl = 'https://pokeapi.co/api/v2/';
+  static const String apiUrl = 'https://www.omdbapi.com/';
+
+  static const String apiKey = '2232115e';
+
+  static const String s = 'marvel';
 }

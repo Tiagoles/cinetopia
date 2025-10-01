@@ -1,4 +1,5 @@
 import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:treinamento_flutter/app/utils/extensions/context_extensions.dart';
 

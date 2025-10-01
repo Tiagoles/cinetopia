@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:result_dart/result_dart.dart';
-import 'package:treinamento_flutter/app/domain/entities/core/lov_entity.dart';
-import 'package:treinamento_flutter/app/plugins/toastr_service.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/cards/dynamic_card/dynamic_card_skeleton_widget.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/cards/lov_card/lov_card_widget.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/empty_widget.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/form_fields/text_inputs/styled_text_field_widget.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/shapes/drag_down_shape_widget.dart';
 import 'package:treinamento_flutter/app/utils/extensions/exception_extension.dart';
+
+import '../../../../domain/entities/core/lov_entity.dart';
+import '../../../../plugins/toastr_service.dart';
 
 class SearchModalWidget extends StatefulWidget {
   final TextEditingController controller;

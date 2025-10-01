@@ -1,7 +1,7 @@
+import 'package:badges/badges.dart' as badges;
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:intl/intl.dart';
-import 'package:badges/badges.dart' as badges;
 import 'package:shimmer/shimmer.dart';
 import 'package:treinamento_flutter/app/plugins/snackbar_service.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/buttons/bootstrap_button/bootstrap_button.d.dart';

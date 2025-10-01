@@ -1,6 +1,7 @@
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:treinamento_flutter/app/data/exceptions/core_exceptions.dart';
+
 import 'local_storage.dart';
 
 class SecureStorage implements LocalStorage{

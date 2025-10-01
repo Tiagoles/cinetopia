@@ -1,14 +1,11 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_modular/flutter_modular.dart';
-import 'package:intl/date_symbol_data_local.dart';
-import 'package:treinamento_flutter/app/app_widget.dart';
-import 'package:treinamento_flutter/app/configs/modules/app_module.dart';
+
+import 'app/app.dart';
+import 'app/config/modules/app_module.dart';
 
 Future<void> main() async {
-  WidgetsFlutterBinding.ensureInitialized();
-  await initializeDateFormatting('pt_BR', null);
-  runApp(ModularApp(
-      module: AppModule(),
-      child: const AppWidget()
-  ));
+  await dotenv.load(fileName: ".env");
+  runApp(ModularApp(module: AppModule(), child: const App()));
 }

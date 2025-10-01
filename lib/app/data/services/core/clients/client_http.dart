@@ -2,7 +2,8 @@ import 'package:dio/dio.dart';
 import 'package:result_dart/result_dart.dart';
 import 'package:treinamento_flutter/app/data/exceptions/client_http_exception.dart';
 import 'package:treinamento_flutter/app/data/services/core/clients/dio_client.dart';
-import 'package:treinamento_flutter/env/env.dart';
+
+import '../../../../../env/env.dart';
 
 class ClientHttp extends DioClient{
 

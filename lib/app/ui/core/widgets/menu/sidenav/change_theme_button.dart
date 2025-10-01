@@ -1,20 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
-import 'package:treinamento_flutter/app/ui/core/viewmodels/theme_viewmodel.dart';
 import 'package:treinamento_flutter/app/utils/extensions/context_extensions.dart';
 
-class ChangeThemeButton extends StatefulWidget {
+import '../../../viewmodels/theme_viewmodels.dart';
 
+class ChangeThemeButton extends StatefulWidget {
   final ThemeViewmodel viewmodel;
 
   const ChangeThemeButton({super.key, required this.viewmodel});
 
   @override
-  State<ChangeThemeButton> createState() =>
-      _ChangeThemeButtonState();
+  State<ChangeThemeButton> createState() => _ChangeThemeButtonState();
 }
 
-class _ChangeThemeButtonState extends State<ChangeThemeButton> with SingleTickerProviderStateMixin {
+class _ChangeThemeButtonState extends State<ChangeThemeButton>
+    with SingleTickerProviderStateMixin {
   late final AnimationController _animationController;
   late final Animation<Alignment> _circleAnimation;
 
@@ -32,25 +32,26 @@ class _ChangeThemeButtonState extends State<ChangeThemeButton> with SingleTicker
     _circleAnimation = AlignmentTween(
       begin: Alignment.centerLeft,
       end: Alignment.centerRight,
-    ).animate(CurvedAnimation(
-      parent: _animationController,
-      curve: Curves.easeInOut,
-    ));
+    ).animate(
+      CurvedAnimation(parent: _animationController, curve: Curves.easeInOut),
+    );
 
     WidgetsBinding.instance.addPostFrameCallback((_) {
       final brightness = MediaQuery.platformBrightnessOf(context);
-      final isDark = _viewmodel.value == ThemeMode.dark ||
-          (_viewmodel.value == ThemeMode.system && brightness == Brightness.dark);
+      final isDark =
+          _viewmodel.value == ThemeMode.dark ||
+          (_viewmodel.value == ThemeMode.system &&
+              brightness == Brightness.dark);
 
       _animationController.value = isDark ? 1 : 0;
     });
-
   }
 
   void _toggleTheme(BuildContext context) {
-
     _viewmodel.toggleTheme(context);
-    _viewmodel.isDarkMode(context) ? _animationController.reverse() : _animationController.forward();
+    _viewmodel.isDarkMode(context)
+        ? _animationController.reverse()
+        : _animationController.forward();
   }
 
   @override
@@ -66,7 +67,6 @@ class _ChangeThemeButtonState extends State<ChangeThemeButton> with SingleTicker
     return ValueListenableBuilder<ThemeMode>(
       valueListenable: _viewmodel,
       builder: (context, mode, _) {
-
         return GestureDetector(
           onTap: () => _toggleTheme(context),
           child: AnimatedBuilder(
@@ -78,9 +78,10 @@ class _ChangeThemeButtonState extends State<ChangeThemeButton> with SingleTicker
                 padding: const EdgeInsets.symmetric(horizontal: 4.0),
                 decoration: BoxDecoration(
                   borderRadius: BorderRadius.circular(24.0),
-                  color: _viewmodel.isDarkMode(context)
-                      ? colors.primaryContainer
-                      : colors.tertiaryContainer,
+                  color:
+                      _viewmodel.isDarkMode(context)
+                          ? colors.primaryContainer
+                          : colors.tertiaryContainer,
                 ),
                 child: Stack(
                   alignment: Alignment.center,
@@ -90,16 +91,18 @@ class _ChangeThemeButtonState extends State<ChangeThemeButton> with SingleTicker
                       children: [
                         Icon(
                           TablerIcons.sun,
-                          color: _viewmodel.isDarkMode(context)
-                              ? colors.onPrimaryContainer
-                              : colors.onTertiaryContainer,
+                          color:
+                              _viewmodel.isDarkMode(context)
+                                  ? colors.onPrimaryContainer
+                                  : colors.onTertiaryContainer,
                           size: 18,
                         ),
                         Icon(
                           TablerIcons.moon,
-                          color: _viewmodel.isDarkMode(context)
-                              ? colors.onPrimaryContainer
-                              : colors.onTertiaryContainer,
+                          color:
+                              _viewmodel.isDarkMode(context)
+                                  ? colors.onPrimaryContainer
+                                  : colors.onTertiaryContainer,
                           size: 18,
                         ),
                       ],
@@ -111,9 +114,10 @@ class _ChangeThemeButtonState extends State<ChangeThemeButton> with SingleTicker
                         height: 24,
                         decoration: BoxDecoration(
                           shape: BoxShape.circle,
-                          color: _viewmodel.isDarkMode(context)
-                              ? colors.onPrimaryContainer
-                              : colors.onTertiaryContainer,
+                          color:
+                              _viewmodel.isDarkMode(context)
+                                  ? colors.onPrimaryContainer
+                                  : colors.onTertiaryContainer,
                         ),
                       ),
                     ),

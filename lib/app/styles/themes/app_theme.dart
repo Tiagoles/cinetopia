@@ -2,9 +2,9 @@ import "package:flutter/material.dart";
 import "package:google_fonts/google_fonts.dart";
 import "package:treinamento_flutter/app/utils/scale_sizer.dart";
 
-part 'utils.g.dart';
 part 'custom_colors.g.dart';
 part 'custom_theme_extension.g.dart';
+part 'utils.g.dart';
 
 class AppTheme {
 

@@ -1,6 +1,7 @@
 import 'package:result_dart/result_dart.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:treinamento_flutter/app/data/exceptions/core_exceptions.dart';
+
 import 'local_storage.dart';
 
 class SharedPreferencesStorage implements LocalStorage{

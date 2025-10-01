@@ -11,7 +11,7 @@ flutter_native_splash:
   android_12:
     image: assets/images/splash_brand.png
     color: "#DB3131"
-    branding: assets/images/pokedex.png
+    branding: assets/images/brand.png
 
   # The branding property allows you to specify an image used as branding in the splash screen.
   #branding: assets/dart.png

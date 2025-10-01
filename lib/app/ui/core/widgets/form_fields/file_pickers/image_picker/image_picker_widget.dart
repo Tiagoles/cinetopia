@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dotted_border/dotted_border.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
@@ -5,7 +7,7 @@ import 'package:flutter_modular/flutter_modular.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:treinamento_flutter/app/plugins/toastr_service.dart';
-import 'dart:io';
+
 import 'image_picker_list_widget.dart';
 
 class ImagePickerWidget extends StatefulWidget {

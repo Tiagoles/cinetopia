@@ -1,4 +1,5 @@
 import 'dart:math';
+
 import 'package:flutter/services.dart';
 import 'package:treinamento_flutter/app/utils/extensions/double_extension.dart';
 import 'package:treinamento_flutter/app/utils/extensions/string_to_decimal.dart';

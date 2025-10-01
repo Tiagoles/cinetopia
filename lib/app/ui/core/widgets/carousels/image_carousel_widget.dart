@@ -1,8 +1,9 @@
 import 'dart:io';
+
 import 'package:flutter/material.dart';
-import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';import 'carousel_slider/carousel_slider_widget.dart';
+import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 
-
+import 'carousel_slider/carousel_slider_widget.dart';
 import 'image_carousel_skeleton.dart';
 
 class ImageCarouselWidget extends StatefulWidget {
