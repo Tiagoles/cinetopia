@@ -1,7 +1,7 @@
 import 'package:objectbox/objectbox.dart';
 import 'package:treinamento_flutter/app/data/models/movie/database/db_poster_movie.dart';
 
-import '../../../../domain/entities/movies/movies.dart';
+import '../../../../domain/entities/movies/movie.dart';
 
 @Entity()
 class DbMovie {
@@ -27,7 +27,7 @@ class DbMovie {
     this.type,
   });
 
-  factory DbMovie.fromMovie(Movies entity) {
+  factory DbMovie.fromMovie(Movie entity) {
     return DbMovie(
       id: entity.id,
       title: entity.title,
@@ -37,14 +37,14 @@ class DbMovie {
     );
   }
 
-  Movies toEntity() {
-    return Movies(
+  Movie toEntity() {
+    return Movie(
       title: title!,
       year: year!,
       imdbId: imdbID,
       type: type!,
       id: id,
-      poster: posterMovie.target?.toEntity()
+      poster: posterMovie.target?.toEntity().poster,
     );
   }
 
@@ -53,7 +53,7 @@ class DbMovie {
       id: id,
       title: other.title ?? title,
       year: other.year ?? year,
-      imdbID: other.imdbID ,
+      imdbID: other.imdbID,
       type: other.type ?? type,
     );
   }

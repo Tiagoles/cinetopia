@@ -41,7 +41,14 @@ class MovieLocalService {
   }
 
   AsyncResult<List<DbMovie>> putAndGetMany(List<DbMovie> movies) async {
-    return _databaseService.putAndGetMany<DbMovie>(movies);
+    final verifiedMovies = await Future.wait(movies.map((m) async {
+      final existing = await findByImdbId(m.imdbID).getOrNull();
+      if (existing != null) {
+        m.id = existing.id;
+      }
+      return m;
+    }));
+    return _databaseService.putAndGetMany<DbMovie>(verifiedMovies);
   }
 
   AsyncResult<DbMovie> put(DbMovie movie) async {
@@ -65,5 +72,15 @@ class MovieLocalService {
 
   AsyncResult<DbPosterMovie> putPosterMovie(DbPosterMovie poster) {
     return _databaseService.put<DbPosterMovie>(poster);
+  }
+
+  AsyncResult<List<DbPosterMovie>> putManyPosterMovie(List<DbPosterMovie> posters) {
+    return _databaseService.putAndGetMany<DbPosterMovie>(posters);
+  }
+
+  AsyncResult<QueryBuilder<DbPosterMovie>> listenPosters() async {
+    final conditions = DbPosterMovie_.poster.notNull();
+    final queryBuilder = _databaseService.store.box<DbPosterMovie>().query(conditions);
+    return Success(queryBuilder);
   }
 }

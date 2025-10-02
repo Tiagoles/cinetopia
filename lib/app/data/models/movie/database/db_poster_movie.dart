@@ -1,5 +1,6 @@
 import 'package:objectbox/objectbox.dart';
 import 'package:treinamento_flutter/app/data/models/movie/database/db_movie.dart';
+import 'package:treinamento_flutter/app/domain/entities/movies/poster_movie.dart';
 
 @Entity()
 class DbPosterMovie {
@@ -12,8 +13,19 @@ class DbPosterMovie {
 
   DbPosterMovie(this.poster);
 
-  String toEntity() {
-    return poster;
+  factory DbPosterMovie.fromEntity(PosterMovie posterMovie) {
+    final dbPoster = DbPosterMovie(posterMovie.poster);
+    dbPoster.id = posterMovie.id ?? 0;
+    dbPoster.dbMovie.targetId = posterMovie.movieId;
+    return dbPoster;
+  }
+
+  PosterMovie toEntity() {
+    return PosterMovie(
+      id: id,
+      poster: poster,
+      movieId: dbMovie.targetId,
+    );
   }
 
 }

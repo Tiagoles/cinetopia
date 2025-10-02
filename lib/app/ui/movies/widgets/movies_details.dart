@@ -3,11 +3,11 @@ import 'package:flutter_modular/flutter_modular.dart';
 import 'package:flutter_tabler_icons/flutter_tabler_icons.dart';
 import 'package:treinamento_flutter/app/ui/core/widgets/buttons/bootstrap_button/bootstrap_button.d.dart';
 import 'package:treinamento_flutter/app/utils/extensions/context_extensions.dart';
-import '../../../domain/entities/movies/movies.dart';
+import '../../../domain/entities/movies/movie.dart';
 import '../../core/widgets/navbar.dart';
 
 class MoviesDetails extends StatelessWidget {
-  final Movies movies;
+  final Movie movies;
 
   const MoviesDetails({Key? key, required this.movies}) : super(key: key);
 

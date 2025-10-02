@@ -1,10 +1,11 @@
+import 'dart:io';
 import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:treinamento_flutter/app/ui/movies/viewmodels/movie_viewmodel.dart';
-import '../../../domain/entities/movies/movies.dart';
+import '../../../domain/entities/movies/movie.dart';
 
 class MovieCard extends StatelessWidget {
-  final Movies movie;
+  final Movie movie;
   final VoidCallback? onPressed;
   final MovieViewmodel movieViewModel;
 
@@ -54,8 +55,8 @@ class MovieCard extends StatelessWidget {
                 children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(12),
-                    child: Image.network(
-                      movie.poster ?? '',
+                    child: Image.file(
+                      File(movie.poster ?? ''),
                       width: 160,
                       height: 220,
                       fit: BoxFit.cover,

@@ -7,6 +7,7 @@ import 'package:treinamento_flutter/app/ui/movies/viewmodels/movie_viewmodel.dar
 import '../../data/repositories/movies/movies_repository.dart';
 import '../../data/services/core/clients/client_http.dart';
 import '../../data/services/movie/movie_service.dart';
+import '../../domain/usecases/sync_posters.dart';
 import '../../ui/movies/widgets/movies_details.dart';
 import 'core_module.dart';
 
@@ -26,14 +27,15 @@ class MovieModule extends Module {
     i.add<MovieRepository>(MovieRepository.new);
     i.add(MoviesLocalRepository.new);
     i.add(SyncMovies.new);
+    i.add(SyncPosters.new);
   }
 
   @override
   void routes(RouteManager r) {
     r.child(
-    Modular.initialRoute,
+      Modular.initialRoute,
       child: (context) {
-        return MoviesDetails(movies: Modular.args.data );
+        return MoviesDetails(movies: Modular.args.data);
       },
     );
   }

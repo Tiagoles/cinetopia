@@ -4,8 +4,9 @@ import 'package:treinamento_flutter/app/data/models/movie/database/db_movie.dart
 import 'package:treinamento_flutter/app/data/models/movie/database/db_movie_filter.dart';
 import 'package:treinamento_flutter/app/data/models/movie/database/db_poster_movie.dart';
 import 'package:treinamento_flutter/app/data/services/movie/movie_local_service.dart';
+import 'package:treinamento_flutter/app/domain/entities/movies/poster_movie.dart';
 
-import '../../../domain/entities/movies/movies.dart';
+import '../../../domain/entities/movies/movie.dart';
 import '../../models/objectbox/objectbox.g.dart';
 
 class MoviesLocalRepository {
@@ -13,57 +14,38 @@ class MoviesLocalRepository {
 
   MoviesLocalRepository(this._service);
 
-  AsyncResult<List<Movies>> getAllMoviesLocal(DbMovieFilter filter) async {
+  AsyncResult<List<Movie>> getAllMoviesLocal(DbMovieFilter filter) async {
     return await _service
         .getAll(filter)
         .map(
-          (model) => model.map((e) => Movies.fromMovieLocalModel(e)).toList(),
+          (model) => model.map((e) => Movie.fromMovieLocalModel(e)).toList(),
         );
   }
 
-  AsyncResult<List<Movies>> putAllMoviesLocal(List<Movies> movies) async {
-    final dbMovies =
-        movies.map((movie) {
-          final dbMovie = DbMovie.fromMovie(movie);
-          final dbPoster = movie.poster != null ? DbPosterMovie(movie.poster!) : null;
-          return {"movie": dbMovie, "poster": dbPoster};
-        }).toList();
-    final result = await Future.wait(
-      dbMovies.map(
-            (e) => putMovie(
-              e["movie"] as DbMovie,
-              e["poster"] as DbPosterMovie?,
-            ).map((dbMovie) => dbMovie.toEntity()),
-          ).toList(),
-    );
-    final exception =
-        result.firstWhereOrNull((r) => r.isError())?.exceptionOrNull();
-    if (exception != null) {
-      return Failure(exception);
-    }
-    return Success(
-      result.map((r) => r.getOrNull()).whereType<Movies>().toList(),
-    );
+  AsyncResult<List<Movie>> putAllMoviesLocal(List<Movie> movies) async {
+    return _service.putAndGetMany(movies.map((m) => DbMovie.fromMovie(m)).toList())
+      .map((list) => list.map((e) => e.toEntity()).toList());
   }
 
-  AsyncResult<DbMovie> putMovie(DbMovie movie, DbPosterMovie? poster) async {
-    return _service.put(movie).flatMap((dbMovie) {
-      if (poster != null) {
-        poster.dbMovie.target = dbMovie;
-        return _service.putPosterMovie(poster).flatMap((dbPoster) {
-          dbMovie.posterMovie.target = dbPoster;
-          return _service.put(dbMovie);
-        });
-      }
-      return Success(dbMovie);
-    });
+  AsyncResult<Movie> putMovieAndPoster(Movie movie, PosterMovie poster) async {
+      final dbMovie = DbMovie.fromMovie(movie);
+      final dbPoster = DbPosterMovie.fromEntity(poster);
+      return _service.putPosterMovie(dbPoster).flatMap((savedPoster) {
+        dbMovie.posterMovie.target = savedPoster;
+        return _service.put(dbMovie);
+      }).map((e) => e.toEntity());
+  }
+
+  AsyncResult<List<PosterMovie>> putManyPosterMovie(List<PosterMovie> posters){
+    return _service.putManyPosterMovie(posters.map((e) => DbPosterMovie.fromEntity(e)).toList())
+      .map((list) => list.map((e) => e.toEntity()).toList());
   }
 
   AsyncResult<Unit> clear() async {
     return _service.clear();
   }
 
-  AsyncResult<Stream<List<Movies>>> watch([DbMovieFilter? filter]) async {
+  AsyncResult<Stream<List<Movie>>> watch([DbMovieFilter? filter]) async {
     return _service
         .filterQuery(filter)
         .map(
@@ -72,5 +54,17 @@ class MoviesLocalRepository {
               .watch(triggerImmediately: true)
               .map((q) => q.find().map((list) => list.toEntity()).toList()),
         );
+  }
+  AsyncResult<Stream<String>> watchPoster() async {
+    return (await _service.listenPosters()).flatMap(
+        (queryBuilder) {
+          final stream = queryBuilder.watch(triggerImmediately:  true)
+              .asyncMap((q) async {
+                final results = await q.findAsync();
+                return results.isNotEmpty ? results.first.poster : "";
+          });
+          return Success(stream);
+        }
+    );
   }
 }
